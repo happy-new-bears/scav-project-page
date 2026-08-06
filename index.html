@@ -186,8 +186,8 @@
 
     /* ── bbox comparison layout ───────────────────────────────── */
     /* ── qualitative comparison ───────────────────────────────── */
-    .qual-wrap { max-width: 672px; margin: 2.6rem auto 0; }
-    .qual-toggle-area { margin-bottom: 1rem; }
+    .qual-wrap { max-width: 920px; margin: 2.6rem auto 0; }
+    .qual-toggle-area { max-width: 672px; margin: 0 auto 1.25rem; }
     .qual-hint { font-size: .75rem; color: var(--muted); text-align: center;
       margin-bottom: .6rem; letter-spacing: .03em; }
     .qual-toggle-row { display: flex; gap: .7rem; }
@@ -220,12 +220,8 @@
       100% { box-shadow: 0 0 0 0 rgba(108,142,191,0); }
     }
     .qual-btn.pulse { animation: qual-pulse .8s ease-out 2; }
-    .qual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      grid-template-rows: auto 1fr;
-      gap: .4rem .6rem;
-    }
+    .qual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    .qual-column-headings { margin-bottom: .65rem; }
     .qual-col-header {
       text-align: center; font-size: .78rem; font-weight: 800;
       letter-spacing: .08em; text-transform: uppercase;
@@ -234,12 +230,58 @@
     }
     .gt-header { background: #e8e8e8; color: #444; }
     .obj-header { background: var(--org-fill); color: var(--org-dark); border: 1px solid #f0c070; }
-    .qual-strip { width: 100%; border-radius: 6px; display: block;
-      transition: opacity .25s; }
-    .qual-strip.fading { opacity: 0; }
+    .qual-samples { display: grid; gap: 1rem; }
+    .qual-sample {
+      padding: .7rem; border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; box-shadow: 0 4px 16px rgba(30, 55, 82, .06);
+    }
+    .qual-sample-title {
+      margin: 0 0 .55rem; color: var(--muted); font-size: .72rem;
+      font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .qual-row-image {
+      width: 100%; aspect-ratio: 2 / 1; object-fit: cover;
+      border-radius: 7px; display: block; transition: opacity .2s;
+    }
+    .qual-row-image.fading { opacity: 0; }
+    .qual-audio-panel {
+      display: grid; grid-template-columns: auto minmax(260px, 1fr);
+      align-items: center; gap: .8rem; margin-top: .7rem; padding: .6rem;
+      border: 1px solid #cbdbea; border-radius: 10px; background: #f6f9fc;
+    }
+    .qual-track-buttons {
+      display: inline-flex; overflow: hidden; border: 1px solid #b8cce0;
+      border-radius: 9px; background: #fff;
+    }
+    .qual-track-btn {
+      border: 0; border-right: 1px solid #d4e0ec; background: #fff;
+      color: var(--ink); cursor: pointer; padding: .48rem .65rem;
+      font-size: .72rem; font-weight: 750; white-space: nowrap;
+      transition: color .15s, background .15s;
+    }
+    .qual-track-btn:last-child { border-right: 0; }
+    .qual-track-btn:hover { background: var(--blue-fill); }
+    .qual-track-btn.active {
+      color: #fff; background: var(--blue-str); box-shadow: inset 0 -2px 0 var(--blue-dark);
+    }
+    .qual-track-btn i { margin-right: .3rem; }
+    .qual-audio-player { width: 100%; height: 36px; display: block; }
     .qual-caption { font-size: .84rem; color: var(--muted); text-align: center;
       margin-top: .8rem; line-height: 1.55; }
-    @media(max-width:600px) { .qual-grid { grid-template-columns: 1fr 1fr 1fr; gap: .3rem; } }
+    @media(max-width:720px) {
+      .qual-audio-panel { grid-template-columns: 1fr; gap: .55rem; }
+      .qual-track-buttons { display: flex; }
+      .qual-track-btn { flex: 1; }
+    }
+    @media(max-width:600px) {
+      .qual-grid { gap: .3rem; }
+      .qual-sample { padding: .45rem; border-radius: 10px; }
+      .qual-column-headings { gap: .3rem; }
+      .qual-col-header { padding: .3rem .2rem; font-size: .62rem; letter-spacing: .04em; }
+      .qual-audio-panel { padding: .45rem; }
+      .qual-track-btn { padding: .45rem .25rem; font-size: .68rem; }
+      .qual-track-btn i { display: none; }
+    }
 
     .bm-table-wrap { max-width: 860px; margin: 2rem auto 2.4rem; overflow-x: auto; }
     .bm-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -314,10 +356,10 @@
         <a href="https://github.com/happy-new-bears/SCAV" target="_blank" rel="noopener">
           <i class="fab fa-github"></i> Code
         </a>
-        <a href="https://drive.google.com/drive/folders/1AyAUnO5YeJMECnRutgXqr249KqzpZB4o?usp=sharing" target="_blank" rel="noopener" class="btn-sec">
+        <a href="https://huggingface.co/lemonweed6312/SCAV" target="_blank" rel="noopener" class="btn-sec">
           <i class="fas fa-cubes"></i> Checkpoints
         </a>
-        <a href="https://drive.google.com/file/d/1tYu-MAhG1El1kc8DE9UebSHeF8u9Ss-1/view?usp=sharing" target="_blank" rel="noopener" class="btn-ghost">
+        <a href="https://huggingface.co/datasets/lemonweed6312/VGGSound-Duet-Mask" target="_blank" rel="noopener" class="btn-ghost">
           <i class="fas fa-database"></i> Dataset
         </a>
         <a href="#bibtex" class="btn-ghost">
@@ -463,22 +505,12 @@
             </button>
           </div>
         </div>
-        <div class="qual-grid">
-          <!-- Row 1: all three headers (same grid row → same height) -->
+        <div class="qual-grid qual-column-headings" aria-hidden="true">
           <div class="qual-col-header gt-header">Ground Truth</div>
           <div class="qual-col-header obj-header">Object 1</div>
           <div class="qual-col-header obj-header">Object 2</div>
-          <!-- Row 2: all three images (tops auto-aligned) -->
-          <img src="static/images/qual_gt.png" alt="Ground truth segmentation masks." class="qual-strip">
-          <img src="static/images/qual_ours_obj1.png"
-               data-ours="static/images/qual_ours_obj1.png"
-               data-mix="static/images/qual_mix_obj1.png"
-               alt="Object 1 localisation heatmap." class="qual-strip qual-swap">
-          <img src="static/images/qual_ours_obj2.png"
-               data-ours="static/images/qual_ours_obj2.png"
-               data-mix="static/images/qual_mix_obj2.png"
-               alt="Object 2 localisation heatmap." class="qual-strip qual-swap">
         </div>
+        <div class="qual-samples" id="qualSamples"></div>
         <p class="qual-caption">Warmer colours = higher activation. <strong>SCAV produces focused, source-specific heatmaps</strong>; Mix-and-Localize collapses both sources into a single diffuse response.</p>
       </div>
 
@@ -693,7 +725,88 @@
         setTimeout(() => b.innerHTML = old, 1600);
       });
   });
-  // ── qualitative comparison toggle ──────────────────────────
+  // ── qualitative comparison and audio players ─────────────────
+  const qualitativeSamples = [
+    ['7rqy1JhY7TU_000030', '83XmpVJP-YY_000001'],
+    ['9NUBwDtWAmk_000030', '0mNvPaqfwUI_000220'],
+    ['BNfeHeas6hA_000076', 'D7iyQCgox0g_000017'],
+    ['CK5D-skzB5Y_000170', 'SX5-0_j1leg_001008'],
+    ['dOQfuOw6okA_000381', 'z9yN3i-Pa8k_000173'],
+    ['grryyLLuWk0_000034', 'pRm4t8VZxKw_000208'],
+    ['qfwEfapK0go_000038', 'a23NBJ73THw_000045'],
+    ['mlpF226Gvlo_000000', 'PfF-ishRsno_000048'],
+    ['lAF6nVFk6Is_000077', 'I1GC1yWdM_c_000030'],
+    ['KrAPRaQI9cE_000386', 'yGeSIM_8BHY_000037'],
+    ['jXSblZUHZ-8_000017', '1_JeO9Pg1aQ_000020'],
+  ];
+
+  const qualSamplesEl = document.getElementById('qualSamples');
+  qualitativeSamples.forEach(([leftId, rightId], index) => {
+    const row = String(index + 1).padStart(2, '0');
+    const imageBase = 'static/images/qualitative';
+    const audioBase = 'static/audio/qualitative';
+    const sample = document.createElement('article');
+    sample.className = 'qual-sample';
+    sample.innerHTML = `
+      <h4 class="qual-sample-title">Sample ${row}</h4>
+      <div class="qual-grid">
+        <img src="${imageBase}/qual_gt_${row}.png"
+             alt="Ground-truth masks for qualitative sample ${row}." class="qual-row-image">
+        <img src="${imageBase}/qual_ours_obj1_${row}.png"
+             data-ours="${imageBase}/qual_ours_obj1_${row}.png"
+             data-mix="${imageBase}/qual_mix_obj1_${row}.png"
+             alt="Object 1 localisation for qualitative sample ${row}." class="qual-row-image qual-swap">
+        <img src="${imageBase}/qual_ours_obj2_${row}.png"
+             data-ours="${imageBase}/qual_ours_obj2_${row}.png"
+             data-mix="${imageBase}/qual_mix_obj2_${row}.png"
+             alt="Object 2 localisation for qualitative sample ${row}." class="qual-row-image qual-swap">
+      </div>
+      <div class="qual-audio-panel">
+        <div class="qual-track-buttons" role="group" aria-label="Choose audio for sample ${row}">
+          <button type="button" class="qual-track-btn"
+                  data-src="${audioBase}/${leftId}.wav" data-label="Object 1" aria-pressed="false">
+            <i class="fas fa-volume-up" aria-hidden="true"></i>Object 1
+          </button>
+          <button type="button" class="qual-track-btn active"
+                  data-src="${audioBase}/row_${row}_mix.wav" data-label="Mixed audio" aria-pressed="true">
+            <i class="fas fa-headphones" aria-hidden="true"></i>Mixed Audio
+          </button>
+          <button type="button" class="qual-track-btn"
+                  data-src="${audioBase}/${rightId}.wav" data-label="Object 2" aria-pressed="false">
+            <i class="fas fa-volume-up" aria-hidden="true"></i>Object 2
+          </button>
+        </div>
+        <audio class="qual-audio-player" controls preload="metadata"
+               src="${audioBase}/row_${row}_mix.wav"
+               aria-label="Mixed audio for qualitative sample ${row}"></audio>
+      </div>`;
+    qualSamplesEl.appendChild(sample);
+  });
+
+  document.querySelectorAll('.qual-track-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.closest('.qual-audio-panel');
+      const player = panel.querySelector('.qual-audio-player');
+      panel.querySelectorAll('.qual-track-btn').forEach(option => {
+        const isActive = option === btn;
+        option.classList.toggle('active', isActive);
+        option.setAttribute('aria-pressed', String(isActive));
+      });
+      player.pause();
+      player.src = btn.dataset.src;
+      player.setAttribute('aria-label', `${btn.dataset.label} for ${btn.closest('.qual-sample').querySelector('.qual-sample-title').textContent}`);
+      player.load();
+    });
+  });
+
+  document.querySelectorAll('.qual-audio-player').forEach(player => {
+    player.addEventListener('play', () => {
+      document.querySelectorAll('.qual-audio-player').forEach(other => {
+        if (other !== player) other.pause();
+      });
+    });
+  });
+
   // Pulse the inactive button once on load to signal interactivity
   const qualBtnMix = document.getElementById('qualBtnMix');
   if (qualBtnMix) {
