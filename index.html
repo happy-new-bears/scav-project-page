@@ -254,6 +254,10 @@
       border-radius: 9px; background: #fff;
     }
     .qual-track-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .35rem;
       border: 0; border-right: 1px solid #d4e0ec; background: #fff;
       color: var(--ink); cursor: pointer; padding: .48rem .65rem;
       font-size: .72rem; font-weight: 750; white-space: nowrap;
@@ -264,7 +268,6 @@
     .qual-track-btn.active {
       color: #fff; background: var(--blue-str); box-shadow: inset 0 -2px 0 var(--blue-dark);
     }
-    .qual-track-btn i { margin-right: .3rem; }
     .qual-audio-player { width: 100%; height: 36px; display: block; }
     .qual-caption { font-size: .84rem; color: var(--muted); text-align: center;
       margin-top: .8rem; line-height: 1.55; }
@@ -765,15 +768,15 @@
         <div class="qual-track-buttons" role="group" aria-label="Choose audio for sample ${row}">
           <button type="button" class="qual-track-btn"
                   data-src="${audioBase}/${leftId}.wav" data-label="Object 1" aria-pressed="false">
-            <i class="fas fa-volume-up" aria-hidden="true"></i>Object 1
-          </button>
-          <button type="button" class="qual-track-btn active"
-                  data-src="${audioBase}/row_${row}_mix.wav" data-label="Mixed audio" aria-pressed="true">
-            <i class="fas fa-headphones" aria-hidden="true"></i>Mixed Audio
+            <i class="fas fa-volume-up" aria-hidden="true"></i><span>Object 1</span>
           </button>
           <button type="button" class="qual-track-btn"
                   data-src="${audioBase}/${rightId}.wav" data-label="Object 2" aria-pressed="false">
-            <i class="fas fa-volume-up" aria-hidden="true"></i>Object 2
+            <i class="fas fa-volume-up" aria-hidden="true"></i><span>Object 2</span>
+          </button>
+          <button type="button" class="qual-track-btn active"
+                  data-src="${audioBase}/row_${row}_mix.wav" data-label="Mixed audio" aria-pressed="true">
+            <i class="fas fa-headphones" aria-hidden="true"></i><span>Mixed Audio</span>
           </button>
         </div>
         <audio class="qual-audio-player" controls preload="metadata"
