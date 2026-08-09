@@ -800,6 +800,7 @@
       player.src = btn.dataset.src;
       player.setAttribute('aria-label', `${btn.dataset.label} for ${btn.closest('.qual-sample').querySelector('.qual-sample-title').textContent}`);
       player.load();
+      player.play().catch(() => {});
     });
   });
 
